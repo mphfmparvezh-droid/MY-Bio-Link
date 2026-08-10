@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>- MEও - | Editor • Developer • Modder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+      color: #fff;
+    }
+
+    /* Particle Background */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      animation: float 8s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+      50% { transform: translateY(-30px) translateX(15px); opacity: 0.9; }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      width: 92%;
+      max-width: 380px;
+      background: #0d0d12;
+      border-radius: 28px;
+      padding: 32px 24px 28px;
+      z-index: 10;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Rainbow Border */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 30px;
+      background: linear-gradient(
+        45deg,
+        #ff0080, #ff8c00, #40e0d0, #7b68ee, #ff0080
+      );
+      background-size: 300% 300%;
+      animation: borderRotate 6s linear infinite;
+      z-index: -1;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      background: #0d0d12;
+      border-radius: 26px;
+      z-index: -1;
+    }
+
+    @keyframes borderRotate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Profile Picture */
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: block;
+      object-fit: cover;
+      border: 3px solid transparent;
+      background: linear-gradient(#0d0d12, #0d0d12) padding-box,
+                  linear-gradient(45deg, #ff0080, #40e0d0, #7b68ee) border-box;
+      box-shadow: 0 0 25px rgba(255, 0, 128, 0.4);
+    }
+
+    /* Name */
+    .name {
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      background: linear-gradient(90deg, #ff6b9d, #c77dff, #00f5d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .flag {
+      font-size: 1.3rem;
+      vertical-align: middle;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #a0a0b0;
+      letter-spacing: 1.5px;
+      margin-bottom: 26px;
+      text-transform: uppercase;
+    }
+
+    /* Links */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link:hover {
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .link i {
+      font-size: 1.15rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .link .dot {
+      position: absolute;
+      right: 16px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Colors */
+    .love   { color: #ff6b9d; } .love .dot   { background: #ff6b9d; box-shadow: 0 0 8px #ff6b9d; }
+    .fb     { color: #3b82f6; } .fb .dot     { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+    .yt     { color: #ef4444; } .yt .dot     { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .tt     { color: #00f5d4; } .tt .dot     { background: #00f5d4; box-shadow: 0 0 8px #00f5d4; }
+    .tg     { color: #a78bfa; } .tg .dot     { background: #a78bfa; box-shadow: 0 0 8px #a78bfa; }
+
+    /* Bottom Icons */
+    .bottom-icons {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin: 26px 0 18px;
+    }
+
+    .bottom-icons a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00f5d4;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .bottom-icons a:hover {
+      background: rgba(0, 245, 212, 0.15);
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(0, 245, 212, 0.4);
+    }
+
+    /* Views */
+    .views {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #888;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50px;
+      padding: 8px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .views i {
+      color: #00f5d4;
+    }
+
+    /* Floating cursor dots (like video) */
+    .cursor-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 20;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.4); opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particles -->
+  <div id="particles"></div>
+
+  <!-- Main Card -->
+  <div class="card">
+    <!-- Profile Picture - নিজের ছবির লিংক দাও -->
+    <img src="https://i.ibb.co/your-image-link-here.jpg" alt="Profile" class="profile-pic" />
+
+    <h1 class="name">- MEও - <span class="flag">🇧🇩</span></h1>
+    <p class="subtitle">It's Me Editor Developer & Modder</p>
+
+    <div class="links">
+      <a href="#" class="link love" target="_blank">
+        <i class="fas fa-heart"></i>
+        ALWAYS LOVE MY ALLAH
+        <span class="dot"></span>
+      </a>
+
+      <a href="https://facebook.com/yourusername" class="link fb" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+        FACEBOOK
+        <span class="dot"></span>
+      </a>
+
+      <a href="https://youtube.com/@yourchannel" class="link yt" target="_blank">
+        <i class="fab fa-youtube"></i>
+        YOUTUBE
+        <span class="dot"></span>
+      </a>
+
+      <a href="https://tiktok.com/@yourusername" class="link tt" target="_blank">
+        <i class="fab fa-tiktok"></i>
+        TIKTOK
+        <span class="dot"></span>
+      </a>
+
+      <a href="https://t.me/yourusername" class="link tg" target="_blank">
+        <i class="fab fa-telegram-plane"></i>
+        TELEGRAM
+        <span class="dot"></span>
+      </a>
+    </div>
+
+    <div class="bottom-icons">
+      <a href="https://t.me/yourusername" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+      <a href="https://tiktok.com/@yourusername" title="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" title="Code"><i class="fas fa-code"></i></a>
+    </div>
+
+    <div style="text-align: center;">
+      <div class="views">
+        <i class="fas fa-eye"></i>
+        Total Views <span id="viewCount">0</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Particle system
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 45; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.top = Math.random() * 100 + 'vh';
+      p.style.animationDelay = Math.random() * 8 + 's';
+      p.style.animationDuration = (6 + Math.random() * 6) + 's';
+      particlesContainer.appendChild(p);
+    }
+
+    // View counter (localStorage)
+    const viewKey = 'meo_profile_views';
+    let views = localStorage.getItem(viewKey);
+    if (!views) {
+      views = 1658; // starting number like the video
+      localStorage.setItem(viewKey, views);
+    } else {
+      views = parseInt(views) + 1;
+      localStorage.setItem(viewKey, views);
+    }
+    document.getElementById('viewCount').textContent = views.toLocaleString();
+
+    // Floating white dots animation (like the video)
+    function createCursorDot() {
+      const dot = document.createElement('div');
+      dot.className = 'cursor-dot';
+      document.body.appendChild(dot);
+
+      const card = document.querySelector('.card');
+      const rect = card.getBoundingClientRect();
+
+      // Random position inside/around the card
+      const x = rect.left + Math.random() * rect.width;
+      const y = rect.top + Math.random() * rect.height;
+
+      dot.style.left = x + 'px';
+      dot.style.top = y + 'px';
+
+      setTimeout(() => {
+        dot.remove();
+      }, 1800);
+    }
+
+    setInterval(createCursorDot, 900);
+  </script>
+</body>
+</html>
